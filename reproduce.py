@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Reproduce the paper's evaluation of the released models, as listed in paper_results.json.
 
   python reproduce.py run --data imagenet256=img256.zip --data ffhq256=ffhq-256x256.zip --data cifar10=cifar10.zip \\

@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """CUDA memory / synchronization safety: tests/sanitizer_probe.py under NVIDIA Compute Sanitizer (the
 retained kernels of the B200 workload only).
 

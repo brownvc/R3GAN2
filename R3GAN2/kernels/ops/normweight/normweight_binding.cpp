@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // Binding: single-weight and multi-tensor EffectiveWeight forward/backward.
 #include <torch/extension.h>
 #include <ATen/cuda/CUDAContext.h>

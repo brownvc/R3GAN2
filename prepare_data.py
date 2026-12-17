@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
-# SPDX-License-Identifier: MIT
-# center_crop_imagenet is ADM's center_crop_arr (guided-diffusion, Copyright (c) 2021 OpenAI, MIT; see
-# THIRD_PARTY_NOTICES.md).
+# SPDX-License-Identifier: MIT AND CC-BY-NC-SA-4.0
+# MIT, except center_crop_imagenet, which is EDM2's dataset_tool.py version of ADM's center_crop_arr
+# (Copyright (c) 2024 NVIDIA CORPORATION & AFFILIATES, CC BY-NC-SA 4.0; see THIRD_PARTY_NOTICES.md).
 
 """Build the datasets of the R3GAN2 paper, recording where every file came from.
 

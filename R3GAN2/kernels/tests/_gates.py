@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Structured pass/fail bookkeeping shared by the GPU batteries.
 
 A battery creates one ``Gates("name")``, records every check through ``gate()`` (and every deliberate non-check

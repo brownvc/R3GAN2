@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // gconv_binding.cpp — torch-facing TU of the sm8x grouped-conv extension (one build per target: gconv_sm89 /
 // gconv_sm86 / gconv_sm80).  Zero kernel code here (the two-TU split is load-bearing; see gconv_kernel.cu).
 // Talks to the kernel TU over the extern "C" index ABI: names / smem / can, run_act (lrelu epilogue), run_slope

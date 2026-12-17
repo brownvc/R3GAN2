@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The invalidation EPOCH every tensor- / key-keyed cache of the package checks, and the readiness
 identity a pending backward / cache is bound to.
 

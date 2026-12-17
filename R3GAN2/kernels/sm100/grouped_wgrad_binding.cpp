@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_wgrad_binding.cpp — torch glue for the sm100 wgrad TU (two-TU split: the kernel TU stays torch-free).
 //
 // Surface: wgrad_names() (wgD_r8, wgD_t16), can_wgrad(i, N, C, H, W), and run_wgrad(i, a1, dz2, dw).

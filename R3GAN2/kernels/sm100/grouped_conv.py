@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """R3GAN2/kernels/sm100/grouped_conv.py -- the grouped 3x3 convolution surface of the fused block on B200 (L2).
 
 Warp-specialized TMA/TMEM kernels (grouped_conv_kernel.cu: the image-pair and 16x8-tile kernels;

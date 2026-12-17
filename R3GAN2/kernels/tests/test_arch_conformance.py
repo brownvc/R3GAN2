@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Architecture conformance battery ("retain all previous SM implementations"): ONE battery certifies
 the four operation handles of EVERY architecture package on whatever device is present.
 

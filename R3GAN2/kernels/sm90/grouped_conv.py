@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """R3GAN2/kernels/sm90/grouped_conv.py -- the grouped 3x3 convolution surface of the fused block on Hopper (L2).
 
 WGMMA halo kernel (grouped_conv_kernel.cu): group width 32, stride 1, pad 1, NHWC bf16, fp32 accumulation, fp32

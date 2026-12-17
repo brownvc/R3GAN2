@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Single public extension-build and publication pipeline.
 
 Flow of one ``load_kernel_extension`` call (2026-09-18, under the SINGLE-HOST CACHE POLICY of build/artifacts.py):

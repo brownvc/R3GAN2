@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Build / cache lifecycle contracts of R3GAN2/kernels/build (pytest-native, also runnable as a script).
 
 Covers what the loader promises (build/loader.py, identity.py, coordination.py, artifacts.py) with no compiler

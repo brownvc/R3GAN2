@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Is the discriminator a good classifier?
 
 Two measurements on 50,000 ImageNet validation images, for the released S, M and L discriminators:

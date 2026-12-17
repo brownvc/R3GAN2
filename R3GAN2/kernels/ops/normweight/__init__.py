@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Fused magnitude-preserving weight normalization (single weight and batched).
 
 eff = scale * (x - mean_row(x) if centered) / (eps + ||x_c||_row/sqrt(K)), cast to out dtype (rows -> RMS 1): the

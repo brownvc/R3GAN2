@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm86 (GA102, cc 8.6) grouped 3x3 convolution surface (gconv32_act / gconv32_dgrad_slope / gconv32_conv_slope)
 on the sm89 kernel built for sm_86 (gconv_sm86), with the sm86-MEASURED deterministic configuration rule.
 The kernel, the admissibility rule ``in_scope`` (the same tile geometry and int32 limits), the

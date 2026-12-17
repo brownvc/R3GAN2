@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Host-path battery (S-007/S-010): the fused block through the explicit API (api.ffn_forward on
 api.FFNParams) must be bitwise replayable with and without the frozen-operand cache, on every architecture of
 contract.ARCHS (the device's capability selects the package; nothing here names one).

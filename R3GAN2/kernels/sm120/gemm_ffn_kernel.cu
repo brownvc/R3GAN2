@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // gemm_ffn_kernel.cu -- the sm120 (RTX PRO 6000 Blackwell class, cc 12.0 EXACTLY, sm_120a) FFN 1x1 GEMMs
 // (l1 / l1n / l3 / dxr / dxs): the kernel TU of the gemm_ffn_sm120 extension.  ZERO torch headers (two-TU split
 // discipline).  CUTLASS 2.x GemmUniversal + Sm80 EVT compiled for sm_120a -- the ONLY bf16 path on cc 12.0 (the

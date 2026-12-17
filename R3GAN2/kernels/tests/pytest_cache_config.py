@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The derived-operand caches of the fused block key on exactly what the operands depend on, and the
 device readiness (api.preflight) is keyed per device index and checks every descriptor on the host.
 

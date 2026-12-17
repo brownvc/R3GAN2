@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The cuBLAS bf16-in / fp32-out GEMM routes of the fused block: the 1x1 weight gradients and the
 two mixed-precision boundary GEMMs.  bf16 operands, fp32 accumulation, fp32 result: with an fp32 output every
 reduction scheme of a bf16 GEMM reduces in fp32 (the process's bf16-reduced-precision flag cannot lower it; the

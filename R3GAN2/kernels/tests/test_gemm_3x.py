@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Step-2 3x forward-GEMM battery: every SM100 forward-GEMM configuration of gemm_forward_configs.cu
 is correct at the 3x GEMM dimensions when forced through FFNForward._call, and the deterministic configuration RULE
 (sm100/gemm_forward.config_for: L1 c4 / c4e32 / c4ve64 by M, L1N c4e32 / c4 / c2 by M, L3 c4e32; N, K % 8) is what

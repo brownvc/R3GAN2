@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm89 (Ada, cc 8.9) grouped 3x3 weight gradient of the fused block (L2 dW): the persistent register split-K
 mma.sync kernel of gconv_kernel.cu (the wgrad table of the SAME extension as grouped_conv), with a DETERMINISTIC
 configuration rule.  The shared implementation of the sm8x family: ``GroupedWgrad`` binds one

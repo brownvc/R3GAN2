@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm86 (GA102, cc 8.6) fused FFN forward GEMMs -- L1 / L1N / L3 -- on the sm89 implementation built for sm_86,
 with the sm86-MEASURED deterministic configuration rule.  Operands, precision, the admissible
 domain and the error behaviour are sm89/gemm_forward.py's.

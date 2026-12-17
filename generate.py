@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Generate images, or the generator's raw outputs, from an R3GAN2 checkpoint.
 
   python generate.py --checkpoint r3gan2-imagenet256-s-3111325-G-ema0.085.pkl --seeds 0-15 --outdir out

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Regression checks of preflight, the module and operand cache keys and the test manifest, and the
 architecture table's exactness.  pytest-native (plain asserts) AND runnable as a script
 (`python tests/pytest_review2.py [test_name ...]`; the structured record goes to $R3GAN2_GATE_RESULTS_DIR through

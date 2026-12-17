@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // =============================================================================
 //  sm100_ffn_backward_instances.cu
 //  Production tile-shape instantiations of the SM100 backward FFN GEMMs.

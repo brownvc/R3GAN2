@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Features of images: what the discriminators, the FLUX.2 latents and four reference networks make of them.
 
 An `Extractor` turns one batch into named arrays. It reads either the pixels or the batch's FLUX.2 latents; the

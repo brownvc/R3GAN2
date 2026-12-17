@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The fused feed-forward block: the forward coordinator, the two autograd Functions and the explicit
 VJP, on the raw weights + gains with the operand pack fused in.
 

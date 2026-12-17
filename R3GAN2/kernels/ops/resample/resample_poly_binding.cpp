@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // resample_poly_binding.cpp (kernels/ops/resample) -- torch binding of the polyphase (channel-changing) resampler
 // kernels (resample_poly_kernel.cu; the Python surface is api.py).  Every operand check is a
 // TORCH_CHECK BEFORE the launch and every nonzero launcher code RAISES -- the binding never returns an empty

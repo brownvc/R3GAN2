@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Where the analyses' images come from: ImageNet validation images, training images, and a model's samples.
 
 Every source yields `Batch`es of 256x256 RGB images with an id per image. Ids are what results are keyed by:

@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Mutation testing: prove the batteries FAIL when representative defects are injected -- and that the harness's own
 comparison / reporting logic fails when IT is broken.
 

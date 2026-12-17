@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // =============================================================================
 //  sm90/gemm_backward_kernel.cuh
 //  Backward 1x1-conv FFN GEMM (dx) -- SM90 / Hopper (H100, H200).

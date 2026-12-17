@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm80: the GA100 (cc 8.0 EXACTLY, sm_80: A100 / A30) implementation of the fused block
 # -- BUILT BLIND: no A100 has ever run these binaries (contract.HARDWARE_UNVERIFIED names this
 # package; api.kernel_readiness reports hardware_verified False).  A THIN package: the kernel sources and the

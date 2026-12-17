@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_kernel.cu -- sm90 (Hopper, cc 9.0) grouped 3x3 convolution (gconv32) + grouped wgrad, kernel TU.
 //
 // The production TU of R3GAN2/kernels/sm90.  It instantiates the WGMMA halo kernels the

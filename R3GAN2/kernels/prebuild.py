@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Compile (warm) every kernel extension of one backend WITHOUT a GPU.
 
     python R3GAN2/kernels/prebuild.py --arch sm100          # B200 (the training deployment)

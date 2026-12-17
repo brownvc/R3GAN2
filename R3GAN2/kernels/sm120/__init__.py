@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm120: the RTX PRO 6000 Blackwell (cc 12.0 EXACTLY, sm_120a) implementation of the fused block
 # restored from the retired sm120 backend under strict rules: no fallback, no decline, no autotune, no environment
 # switch, deterministic selection rules seeded by the Max-Q measurements.

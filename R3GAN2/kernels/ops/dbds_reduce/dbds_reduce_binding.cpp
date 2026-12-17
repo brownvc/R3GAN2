@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // dbds_reduce_binding.cpp -- the two production entries of the db / ds SWEEP reduction.
 //
 //   reduce_dbds(dz, noise) -> fp32 [2, C]   (row 0 = db, row 1 = ds)      the noise blocks

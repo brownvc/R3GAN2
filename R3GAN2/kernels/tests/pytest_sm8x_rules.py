@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Host-side (GPU-less) regression checks of the three sm8x packages (sm89 / sm86 / sm80): the
 architecture interface is exposed with the exact signatures, every selection rule is
 deterministic over the admissible domain and refuses outside it, no package contains a substitute route, a

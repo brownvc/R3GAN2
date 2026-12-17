@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Workload for compute-sanitizer (run by tests/test_sanitizer.py under memcheck / racecheck / initcheck / synccheck),
 the retained kernels only, small and boundary-shaped.
   gconv       gconv32_act / gconv32_dgrad_slope / gconv32_conv_slope at r8 / r16 / r32 (N = 2), C = 3072 (the

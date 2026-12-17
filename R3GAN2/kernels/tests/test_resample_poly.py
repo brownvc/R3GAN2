@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Polyphase resampler battery (kernels/ops/resample/resample_poly_kernel.cu through ops/resample/api at ratio 2 / 4
 -- the entry the application installer binds on PolyphaseUpsampler / PolyphaseDownsampler; the
 DESIGNATED implementation of the channel-changing width transitions, no fallback) vs an fp64 reference of the v6.3

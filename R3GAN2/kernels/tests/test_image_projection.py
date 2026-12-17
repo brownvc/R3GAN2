@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Image-boundary GEMMs: original R1 autograd, fixed precision, no convolutions."""
 import sys
 from pathlib import Path

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm90/gemm_backward.py
 """SM90 (Hopper) FFN 1x1 backward GEMM: dx with the fused residual / slope epilogue (CUTLASS TMA + WGMMA,
 gemm_backward_kernel.cuh; one generated TU per configuration).  The dW GEMMs are cuBLAS, bf16 in / fp32 out

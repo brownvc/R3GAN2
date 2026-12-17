@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // resample_kernel.cu (kernels/ops/resample) — S-006 NHWC bf16 2x up/down-sampling (upfirdn2d, 4x4 filter) with 16-B channel vectors.
 // Bitwise-compatible with torch_utils/ops/resample_r3gan_modern_strict.cu for the modes training uses:
 //   out = bf16_rne( gain_s * [gain_out[c]] * sum_{yy,xx} (fp32(x) * [gain_in[c]]) * f[..] )   (fma chain, yy outer, xx inner)

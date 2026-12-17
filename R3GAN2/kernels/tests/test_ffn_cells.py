@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The feed-forward block on declared cells of SEVERAL geometries (every architecture of contract.ARCHS):
 numerics vs the independent fp64 oracle, dominance over the native bf16 chain, bitwise contracts, cache behaviour, a
 two-step training loop and gradient accumulation.  Model-free: api.FFNParams from tests/ffn_fixture, the oracle and

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """prebuild.py selection / exit-code contracts (the BACKENDS table has ONE
 entry per architecture of contract.ARCHS -- sm80 / sm86 / sm89 / sm90 / sm100 / sm120, each = its four fused-block
 loaders + the five shared per-op loaders (_COMMON, incl. the polyphase resampler) -- and _ARCH_OF_CC maps exactly

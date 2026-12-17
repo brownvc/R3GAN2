@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Self-tests of the test harness: the comparison and reporting logic must FAIL on the inputs it exists to catch.
 
 Reproduces the 2026-09-16 review's false passes as assertions (pytest-native, also runnable as a script through

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm90/gemm_forward.py
 """SM90 (Hopper) fused FFN forward GEMMs (L1 / L1N / L3) with a FIXED configuration rule.
 

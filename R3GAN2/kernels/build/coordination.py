@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Global-rank election, build locks, readiness, failure propagation, lock takeover and attempt pruning.
 
 SINGLE-HOST CACHE POLICY (2026-09-18).  The cache root may

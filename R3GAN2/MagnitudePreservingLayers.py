@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Parameter containers and the small FP32 model operations.
 
 Kernel-owned methods deliberately fail until install_kernels() installs

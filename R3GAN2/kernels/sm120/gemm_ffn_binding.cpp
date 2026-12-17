@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // gemm_ffn_binding.cpp -- torch-facing TU of the sm120 FFN GEMM extension (gemm_ffn_sm120, an sm_120a build).
 // Zero kernel code (two-TU split).  Index ABI to gemm_ffn_kernel.cu: names / epi / smem / can and
 // run(i, A, B, D, aux, bias, noise, scale, alpha).  Every operand is checked with TORCH_CHECK before the launch

@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # Standalone kernel prebuild (no GPU needed): configures the CUDA/PyTorch toolchain env and runs prebuild.py.
 #   bash R3GAN2/kernels/prebuild.sh --arch sm100      (see prebuild.py --help; --list shows the extensions)
 # Run from the same Python/conda environment and with the same CUDA_HOME / CUTLASS_DIR as training;

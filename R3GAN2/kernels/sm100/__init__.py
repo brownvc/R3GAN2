@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm100: the B200 (cc 10.0, sm_100a) implementation of the fused block.
 #   gemm_forward.FFNForward      L1 / L1N / L3 fused 1x1 GEMMs (CUTLASS EVT epilogues); config_for(variant, M, N, K)
 #   gemm_backward.FFNBackward    dx GEMM (residual / slope epilogues); tile_for(M)

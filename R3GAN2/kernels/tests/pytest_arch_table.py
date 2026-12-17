@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The architecture table and the per-package interface ("retain all previous SM implementations"):
 the HOST acceptance gate the orchestrator runs after the restoration lanes finish.  No GPU, no build, no launch.
 

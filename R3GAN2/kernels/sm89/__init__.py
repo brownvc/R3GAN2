@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm89: the Ada (cc 8.9 EXACTLY, sm_89: L40S / L40 / RTX 6000 Ada) implementation of the fused block
 # and the SHARED implementation of the sm8x family: sm86 / sm80 build these sources for their
 # own targets and bind the classes below to their own rules (target.Target parameterizes everything).

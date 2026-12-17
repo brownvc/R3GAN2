@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_kernel.cu -- the sm120 (RTX PRO 6000 Blackwell class, cc 12.0 EXACTLY, sm_120a) grouped 3x3
 // convolution (gconv32) and its weight gradient: the kernel TU (ZERO torch headers; the two-TU split is
 // load-bearing, see below).  The kernel bodies, the smem layouts, the TMA halo loader

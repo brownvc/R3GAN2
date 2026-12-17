@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Dense grouped 3x3 weight gradients for the fused block's L2 on B200.
 
 One dense M128N96K16 tcgen05 kernel template, with two geometry configurations:

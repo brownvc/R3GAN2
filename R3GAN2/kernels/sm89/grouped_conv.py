@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm89 (Ada, cc 8.9) grouped 3x3 convolution surface of the fused block (L2): gconv32_act / gconv32_dgrad_slope /
 gconv32_conv_slope on the cp.async + mma.sync kernel of gconv_kernel.cu, with a DETERMINISTIC configuration rule.
 The shared implementation of the sm8x family: ``GroupedConv`` binds one target + one rule; sm86 /

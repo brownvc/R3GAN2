@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_ws_kernel.cu -- the dense weight-stationary grouped 3x3 conv of the sm100 fused block (L2), the
 // "WS64" kernel: tcgen05.mma.ws M32 N256 K16 (dense, bf16 in, fp32 accumulate, ONE bf16 rounding at the store),
 // group PAIR per CTA on 64-channel SW128 halo panels, the B collector reused across the three dx taps by the

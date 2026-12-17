@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Transactional, instance-local installation into the optimized model containers.
 
 Only supplied instances are bound. Deepcopy and pickle copies use their base

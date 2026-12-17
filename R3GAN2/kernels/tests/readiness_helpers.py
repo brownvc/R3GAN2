@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Readiness helpers of the host-level pytest_* batteries (architecture-agnostic).
 
   fake_arch_preflight(cap, *, load=None, handles=None)   run api.preflight WITHOUT a GPU: the device capability is

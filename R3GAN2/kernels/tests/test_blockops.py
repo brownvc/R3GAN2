@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """FFN block operand pack (kernels/ops/blockops) vs the normweight-kernel chain it replaces (no
 fixed-shape whitelist, support = the GENERAL row / count rule), model-free: the raw fp32 weights are made
 here and the application's model modules are blocked in this process (pytest_model_independence).

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // gemm_ffn_kernel.cu — the sm8x (cc 8.0 / 8.6 / 8.9) FFN 1x1 GEMMs (l1 / l1n / l3 / dxr / dxs).  ONE source
 // for the sm89, sm86 and sm80 packages, each built for its own target (gemm_ffn_sm89 / sm86 / sm80).  ZERO torch
 // headers (two-TU split discipline).  CUTLASS 2.x GemmUniversal + Sm80 EVT (the Ampere-class bf16 tensor-op path;

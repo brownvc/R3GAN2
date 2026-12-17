@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """NHWC bf16 / fp32 ratio-1 2x resampler (upfirdn2d with the fixed 4x4 filter) -- extension loader (the op surface
 is ops/resample/api.py, which serves ratio 1 on this extension and ratio 2 / 4 on ops/resample/poly.py's).
 

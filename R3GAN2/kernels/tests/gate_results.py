@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Release-gate verdicts from structured battery results (used by tests/run_sm100_release_gate.sh).
 
     python tests/gate_results.py verdict RESULTS_DIR NAME RC MIN_EXECUTED [LOG]

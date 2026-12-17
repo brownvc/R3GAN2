@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Checks of the evaluation's sampling and protocol rules. Run: python tests/test_evaluation.py
 
 CPU only, a few seconds.

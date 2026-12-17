@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The one parser of tests/batteries.txt.
 
     python tests/battery_manifest.py [--quick] [--cc 10.0|any] [--format bash|names|categories]

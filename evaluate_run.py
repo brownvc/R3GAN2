@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
-# SPDX-License-Identifier: MIT, except the functions below.
+# SPDX-License-Identifier: MIT AND LicenseRef-NVIDIA-StyleGAN3
+# MIT, except the functions marked below.
 #
-# setup_snapshot_image_grid, save_image_grid, get_feature_detector (and its cache), FeatureStats and the
-# file-based torch.distributed set-up in _init_distributed are adapted from NVIDIA's StyleGAN3 and remain
-# under its NVIDIA Source Code License (LICENSE-NVIDIA-StyleGAN3.txt): non-commercial use only. Its notice:
+# setup_snapshot_image_grid, save_image_grid, get_feature_detector_name, get_feature_detector (and its cache),
+# FeatureStats and the file-based torch.distributed set-up in _init_distributed are adapted from NVIDIA's StyleGAN3
+# and remain under its NVIDIA Source Code License (LICENSE-NVIDIA-StyleGAN3.txt): non-commercial use only. Its notice:
 #
 # Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
 #

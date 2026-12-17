@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // R3GAN2/kernels/sm100/bind_ffn_backward.cu
 // Pybind layer for sm100_ffn_backward_instances.cu.
 // Requires sm100_gemm_ffn_backward_evt.cuh to be present in this directory.

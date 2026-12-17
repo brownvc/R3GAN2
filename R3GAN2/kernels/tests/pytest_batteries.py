@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """pytest bridge to the GPU batteries, so `pytest R3GAN2/kernels` is the FULL correctness gate on a GPU node.
 
 tests/run_all.sh is the shell harness that runs every standalone battery script (tests/test_*.py, each a

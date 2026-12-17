@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // Fused EffectiveWeight (MagnitudePreservingLayers.NormalizedWeight + caller scale/cast).
 //   x_c = x - mean_row(x)            (if centered)
 //   n   = eps + ||x_c||_2 / sqrt(K)  (fp32; Normalize(): torch.add(eps, norm, alpha=sqrt(rows/numel)) = eps + alpha*norm)

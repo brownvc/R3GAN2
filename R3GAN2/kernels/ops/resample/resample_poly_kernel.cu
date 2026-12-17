@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // resample_poly_kernel.cu (kernels/ops/resample) — NHWC bf16/fp32 POLYPHASE (channel-changing) 2x resamplers with 16-B
 // channel vectors: the DESIGNATED implementation of the ratio-2 / ratio-4 width transitions (api.py), the
 // numerics of the v6.3 strict plugin's `resample_r3gan_modern_polyphase*` kernels, which read one 2-byte value per

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // Deterministic production rule: c2, c4, c4e32, c4ve64; c1 is not built.
 #include "gemm_forward_kernel.cuh"
 

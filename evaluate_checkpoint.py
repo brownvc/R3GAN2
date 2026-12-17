@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
-# SPDX-License-Identifier: MIT, except the code below.
+# SPDX-License-Identifier: MIT AND LicenseRef-NVIDIA-StyleGAN3
+# MIT, except the code marked below.
 #
 # The metric implementations copy code, as their comments say, from (full notices in THIRD_PARTY_NOTICES.md):
-#   guided-diffusion  Copyright (c) 2021 OpenAI                  MIT    adm_*, manifold_radii
+#   guided-diffusion  Copyright (c) 2021 OpenAI                  MIT    adm_*; re-implemented in PyTorch (the
+#                                                                       method, not its code): squared_distances,
+#                                                                       manifold_radii, manifold_coverage
 #   clean-fid         Copyright (c) 2021 Gaurav Parmar           MIT    img_preprocess_clip, CLIP_fx, cleanfid_*
 #   dgm-eval          Copyright (c) 2023 Layer 6 AI              MIT    dgm_*
 #   prdc              Copyright (c) 2020-present NAVER Corp.     MIT    dgm_compute_* (through dgm-eval)

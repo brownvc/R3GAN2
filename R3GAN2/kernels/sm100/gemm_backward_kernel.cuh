@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // =============================================================================
 //  sm100_gemm_ffn_backward_evt.cuh
 //  Backward 1x1-conv FFN GEMMs (dx, dw) -- SM100 / Blackwell (B200).

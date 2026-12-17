@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """S-018 gate: the trainer's forced weight normalization after every optimizer step
 (training_loop: `NormalizeWeight()` -> `api.normalize_weight_(W, centered)`, ONE normweight launch per weight; the
 batched entry and the CPU / reference route are gone) on raw fp32 parameters, with the application's model modules

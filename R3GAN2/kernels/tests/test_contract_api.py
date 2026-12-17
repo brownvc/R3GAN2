@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The strict contract of R3GAN2.kernels.api (every architecture of contract.ARCHS): every unsupported
 request raises UnsupportedOperation BEFORE any kernel launches (and before any copy of the caller's operand), a
 forced kernel failure propagates without a substitute computation, and a supported request -- declared at preflight

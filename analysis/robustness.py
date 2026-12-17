@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Do magnitude-preserving layers make the discriminator robust to adversarial attacks?
 
 Each released discriminator separates 256 ImageNet validation images (real) from 256 of its own model's samples

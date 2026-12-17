@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels/sm86: the GA102-class Ampere (cc 8.6 EXACTLY, sm_86: RTX A6000 / A40 / RTX 3090) implementation of
 # the fused block.  A THIN package: the kernel sources and the operation classes are the sm89
 # package's (the same Ampere-class ISA: mma.sync m16n8k16 bf16, ldmatrix, cp.async, 99 KB smem per block), built

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Production db / ds channel reductions of the FFN L1 backward: the SWEEP tree only.
 
 For dz [M, C] bf16 (the zero-copy NHWC view of the channels-last dz1) and noise [M] fp32 (the exact noise column of

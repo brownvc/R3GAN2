@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm100 grouped 3x3 conv + wgrad battery: the strict, no-fallback L2 surface (sm100/grouped_conv.py,
 sm100/grouped_wgrad.py) under the GENERAL admissibility rule:
 

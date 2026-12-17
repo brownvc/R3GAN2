@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Gates for the full-field grouped-convolution GEMM route of api.conv2d / api.conv_transpose2d (ops/pointwise_gemm:
 the D head's basis and its explicit-VJP transpose; GENERAL rules -- w [O, C/g, P, Q] covering x, C and O
 divisible by g, padding 0, no bias, any pixel count; the transpose for any kernel size), model-free: every "layer" below is

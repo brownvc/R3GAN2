@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_binding.cpp -- torch-facing TU of the sm90 grouped 3x3 conv + grouped wgrad extension
 // (grouped_conv_sm90).  Deliberately contains NO kernel code (two-TU split: torch/extension.h in a kernel TU made
 // ptxas spill, measured 1.8x on sm100); all device work lives in grouped_conv_kernel.cu behind the extern "C"

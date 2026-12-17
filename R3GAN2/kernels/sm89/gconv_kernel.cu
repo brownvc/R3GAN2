@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // gconv_kernel.cu — the sm8x (cc 8.0 / 8.6 / 8.9) grouped 3x3 convolution (gconv32) and its weight gradient.
 // ONE source for the sm89 (Ada), sm86 (GA102) and sm80 (GA100) packages; each package builds it for its own
 // target with its own resource macros (GC_SMEM_SM_KB / GC_SMEM_BLOCK_KB / GC_MAX_THREADS_SM, below).

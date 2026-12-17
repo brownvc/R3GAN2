@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """db / ds SWEEP reduction battery (kernels/ops/dbds_reduce), model-free: the
 application's model modules are blocked in this process (pytest_model_independence).
 

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The source manifest (tests/source_manifest.py) is deterministic, categorized and locale-independent, and
 its --check detects added / removed / changed files.  pytest-native AND script-runnable (`python
 tests/pytest_manifest.py`; structured record through tests/gate_results.script_main).  Host-only."""

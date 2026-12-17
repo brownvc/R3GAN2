@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # R3GAN2/kernels: the fused feed-forward block and the shared per-op kernels of the R3GAN2 training workload behind
 # an explicit, model-independent API (general constraints, no fallbacks, instance installation).
 #     from R3GAN2.kernels import api as K

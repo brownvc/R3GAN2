@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Public helpers of the kernels package.
 
 The implementation lives in ``build/`` (loader, coordination, cache, runtime) and ``tensor.py``; this module is the

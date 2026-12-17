@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """FFN block operand pack (no fixed shapes): one launch for every
 derived kernel operand of a block, one launch pair for its backward.
 

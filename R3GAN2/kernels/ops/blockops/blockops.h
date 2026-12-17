@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // FFN block operand pack (no fixed shapes): the launch
 // descriptor and the entry points shared by blockops_kernel.cu and blockops_binding.cpp.  Canonical row / column
 // order only: no pair-layout position tables (pos1 / pos3 / dstF / dstD) and no acp images.

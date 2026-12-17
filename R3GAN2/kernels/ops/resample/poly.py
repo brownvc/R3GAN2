@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """NHWC bf16 / fp32 POLYPHASE (channel-changing) 2x resampler (ratio 2 / 4, the 3x3 in-place filter) -- extension
 loader (the op surface is ops/resample/api.py, which serves every ratio).
 

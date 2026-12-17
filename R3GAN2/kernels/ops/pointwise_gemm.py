@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """fp32 head-island convolutions as cuBLAS GEMMs: exactly two routes and their transposes, defined by
 GENERAL layout / divisibility rules on the actual operands -- never by a shape list or a pixel cap (the former
 ``1 < H*W <= 64`` predicate was a performance threshold of the old 4x4 head and is gone).

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Resampler API on the fast NHWC kernels -- every width transition of the model constructor: the
 ratio-1 interpolative 2x up / down (`resample_kernel.cu`, the fixed fp32 4x4 filter) and the ratio-2 / ratio-4
 polyphase channel-changing transitions (`resample_poly_kernel.cu`, the fixed fp32 3x3 in-place filter), each the

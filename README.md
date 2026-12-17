@@ -47,6 +47,8 @@ All models are trained from scratch without pretrained discriminator features or
 
 \*Includes 0.62 TFLOPs for the frozen FLUX.2 AE decode (generator alone is 0.02–0.11 TFLOPs). ImageNet FID uses ADM reference statistics.
 
+With the distilled [TAEF2](https://huggingface.co/madebyollin/taef2) decoder (0.036 TFLOPs) in place of the FLUX.2 AE decoder, R3GAN2-S needs 0.05 TFLOPs per image, at an FID of 2.76 instead of 2.12. Our [web demo](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html) uses it for an intermediate fast decode before refinement with the full FLUX.2 AE decoder, to generate ImageNet images in real time in the browser.
+
 ## Setup
 
 ### Base environment
@@ -219,10 +221,10 @@ install_kernels(G.cuda(), D.cuda())  # optional: vjp_recompute=True to lower pea
 ## Licenses & External Assets
 
 - **Code:** each file's header names its licence; [`LICENSE`](LICENSE) explains the split.
-  - **MIT:** the authors' code: `R3GAN2/` (including the CUDA kernels), `training/loss.py`, `training/networks.py`, the generation, evaluation and data scripts, `analysis/` and `tests/`. Code from [R3GAN](https://github.com/brownvc/R3GAN) keeps R3GAN's MIT notice.
-  - **NVIDIA Source Code License (non-commercial):** the training and utility code adapted from [StyleGAN3](https://github.com/NVlabs/stylegan3) (`dnnlib/`, `torch_utils/`, `legacy.py`, `train.py`, `training/augment.py`, `training/dataset.py`, `training/training_loop.py`), and the StyleGAN3 metric functions in `evaluate_checkpoint.py` and `evaluate_run.py`; see [`LICENSE-NVIDIA-StyleGAN3.txt`](LICENSE-NVIDIA-StyleGAN3.txt).
-  - **CC BY-NC-SA 4.0:** `dataset_tool.py`, `training/encoders.py` and `training/phema.py`, adapted from [EDM2](https://github.com/NVlabs/edm2).
-  - **Third-party MIT code** in the evaluator (guided-diffusion, clean-fid, dgm-eval, prdc): [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+  - **MIT:** the authors' code: `R3GAN2/` (including the CUDA kernels), `training/loss.py`, `training/networks.py`, `generate.py`, `reproduce.py`, `analysis/`, `tests/`, and `prepare_data.py`, `evaluate_checkpoint.py` and `evaluate_run.py` except the portions their headers mark. Code from [R3GAN](https://github.com/brownvc/R3GAN) keeps R3GAN's MIT notice.
+  - **NVIDIA Source Code License (non-commercial):** the training and utility code adapted from [StyleGAN3](https://github.com/NVlabs/stylegan3) (`dnnlib/`, `torch_utils/`, `legacy.py`, `train.py`, `training/__init__.py`, `training/augment.py`, `training/dataset.py`, `training/training_loop.py`), and the StyleGAN3 metric functions in `evaluate_checkpoint.py` and `evaluate_run.py`; see [`LICENSE-NVIDIA-StyleGAN3.txt`](LICENSE-NVIDIA-StyleGAN3.txt).
+  - **CC BY-NC-SA 4.0:** `dataset_tool.py`, `training/encoders.py`, `training/phema.py` and the ImageNet crop in `prepare_data.py`, adapted from [EDM2](https://github.com/NVlabs/edm2).
+  - **Third-party code in the evaluation and data scripts:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - **Pretrained weights:** ImageNet and CIFAR-10 models under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); FFHQ model under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - **Datasets & autoencoder (not redistributed):** ImageNet (non-commercial research), FFHQ (CC BY-NC-SA 4.0), CIFAR-10, and the FLUX.2 autoencoder: Apache 2.0 according to Black Forest Labs, but downloaded from the gated [FLUX.2 [dev]](https://huggingface.co/black-forest-labs/FLUX.2-dev) repository, whose licence you accept there.
 

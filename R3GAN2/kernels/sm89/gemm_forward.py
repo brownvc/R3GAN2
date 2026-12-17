@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm89 (Ada, cc 8.9) fused FFN forward GEMMs -- L1 / L1N / L3 -- with a DETERMINISTIC configuration rule;
 the shared implementation of the sm8x family (sm86 / sm80 bind ``FFNForward`` and
 ``make_config_for`` to their own target and band table).

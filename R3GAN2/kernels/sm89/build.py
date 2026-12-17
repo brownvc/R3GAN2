@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The extension builders of the sm8x family, memoized PER TARGET.
 
 Two extensions per target, both built from the sources in this directory through the one loader

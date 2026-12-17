@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """R3GAN2/kernels/sm90/grouped_wgrad.py -- the grouped 3x3 weight gradient of the fused block on Hopper (L2 dW).
 
 The persistent split-K WGMMA wgrad of grouped_conv_kernel.cu (the SAME extension as grouped_conv: one binary holds

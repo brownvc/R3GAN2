@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Versioned one-bit slope state shared by SM100 forward and backward.
 
 Layout: uint8 [C/64][N*H*W][8], matching the forward GEMM sidecar.

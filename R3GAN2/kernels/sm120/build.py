@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The extension builders of the sm120 package, memoized per compute capability.
 
 Two extensions, both built from the sources in this directory through the one loader

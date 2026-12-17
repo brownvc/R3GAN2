@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_kernel.cu -- sm100 grouped 3x3 conv (sm100_packed_gconv32), kernel TU with ZERO torch headers
 // by design (torch/extension.h in this TU made ptxas spill 4 of 8 instantiations, ~1.8x slower).
 // tcgen05 UMMA + TMEM, warp-specialized: warp 0 issues MMAs, warp 1 issues the halo TMA boxes,

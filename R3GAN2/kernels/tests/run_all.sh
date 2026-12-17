@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # Run the kernel test batteries (standalone GPU scripts) in order on the current GPU.
 #   tests/run_all.sh [LOGDIR] [--quick]
 # The list, the order and the quick forms come from tests/batteries.txt through tests/battery_manifest.py -- the same

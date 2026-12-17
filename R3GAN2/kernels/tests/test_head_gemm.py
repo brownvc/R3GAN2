@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The head's fp32 1x1 convolutions as SGEMMs (ops/pointwise_gemm: the pointwise route serves ANY pixel
 count P*Q >= 1, with no pixel cap):
 api.conv2d / api.conv_transpose2d on the production cells -- G head L3 (x [512, 3072, 4, 4], w [1536, 3072, 1, 1],

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // FFN block operand pack binding (see blockops_kernel.cu).  Every operand is validated HERE, before any launch:
 // an out-of-contract operand raises (TORCH_CHECK -> RuntimeError in Python) and
 // nothing runs; there is no substitute route, no cast, no copy.  The Python module (ops/blockops/__init__.py) checks

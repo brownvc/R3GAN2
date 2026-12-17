@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Fused effective-weight battery (M006): api.effective_weight -- the fused normweight
 kernel on CUDA, the ONLY route of the entry -- vs the package's own definition ffn_reference.effective_weight_ref
 evaluated in fp64 (forward and backward), the ops-level batched form (ops.normweight.effective_weights, the oracle

@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Fused effective-weight (normweight) BOUNDARY battery.
 
 The forward's register-resident fast path covers rows K <= NW_KMAX = 8*NT = 2048 (normweight_kernel.cu: NT, NW_KMAX,

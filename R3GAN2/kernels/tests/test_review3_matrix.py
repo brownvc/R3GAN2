@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """2026-09-14 review matrix (GPU battery; every architecture of contract.ARCHS), model-free: every path
 goes through R3GAN2.kernels.api on api.FFNParams built by tests/ffn_fixture, on the 3x cells (1536 -> 3072 -> 1536, 96
 groups, alpha 0.2, the normal boundary) at r8 / r16 / r32 with N = 8.  Every cell is declared with configure_cells

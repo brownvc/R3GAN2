@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 # SM100 release gate: ONE authoritative command that runs every host, binding, kernel, 3x, cache, concurrency,
 # distributed, sanitizer, trainer and full-step battery on the GPU and proves each one actually executed its checks.
 #   tests/run_sm100_release_gate.sh [LOGDIR] [--quick] [--expect-cc 10.0|any] [--allow-skips] [--gpus N] [--skip-mutation]

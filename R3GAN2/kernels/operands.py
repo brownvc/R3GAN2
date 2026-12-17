@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Operand derivation of the fused feed-forward block: the raw parameters -> the kernels' operands.
 
 ONE derivation, the operand pack (``ops/blockops``): one launch writes every kernel operand of a block (w1k / b1 /

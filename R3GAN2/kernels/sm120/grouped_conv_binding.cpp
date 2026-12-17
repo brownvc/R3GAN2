@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_binding.cpp -- torch-facing TU of the sm120 grouped 3x3 conv + wgrad extension (grouped_conv_sm120,
 // an sm_120a build).  Zero kernel code here (the two-TU split is load-bearing; see grouped_conv_kernel.cu).  Talks
 // to the kernel TU over the extern "C" index ABI: names / smem / can, run_act (lrelu epilogue), run_slope (sign-bit

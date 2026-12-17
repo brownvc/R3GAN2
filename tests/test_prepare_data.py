@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Checks of prepare_data.py on tiny synthetic sources. Run: python tests/test_prepare_data.py
 
 CPU only, a few seconds. A real check is building cifar10 and comparing it with the paper's (prepare_data.py --verify).

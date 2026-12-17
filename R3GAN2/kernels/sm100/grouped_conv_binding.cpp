@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // grouped_conv_binding.cpp -- torch-facing TU of the sm100 grouped 3x3 conv.  Deliberately contains NO kernel
 // code: torch/extension.h sharing a TU with the kernel templates made ptxas spill 4 of 8 instantiations at 254
 // regs (~1.8x, measured).  All device work lives in grouped_conv_kernel.cu behind the extern "C" entry points.

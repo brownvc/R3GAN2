@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 /* dbds_reduce_kernel.cu -- the production db / ds channel reductions of the FFN L1 backward.
  * ONE tree, no other route.
  *

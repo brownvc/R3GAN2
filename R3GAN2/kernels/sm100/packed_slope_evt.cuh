@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // Prefetch the common forward sign sidecar before waiting on GEMM accumulators.
 // Kind 0 is uint8 [C/64][M][8] in the forward GEMM pixel/nibble order.
 template<int Kind>

@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Battery for ops/resample/api.py (every width transition of the model constructor -- ratio 1
 interpolative, ratio 2 / 4 polyphase -- under GENERAL admissibility rules): the autograd / explicit-VJP wrapper the
 application installer binds on the model's resampler instances, model-free (the model modules are blocked in this

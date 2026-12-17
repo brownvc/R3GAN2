@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """R3GAN2/kernels/sm120/grouped_conv.py -- the grouped 3x3 convolution surface of the fused block on the RTX PRO 6000
 Blackwell (cc 12.0, L2): gconv32_act / gconv32_dgrad_slope / gconv32_conv_slope on the TMA-halo + mma.sync kernel of
 grouped_conv_kernel.cu, with a DETERMINISTIC configuration rule.

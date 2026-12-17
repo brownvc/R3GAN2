@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm80 (GA100, cc 8.0) fused FFN forward GEMMs -- L1 / L1N / L3 -- on the sm89 implementation built for sm_80,
 with a DOCUMENTED DEFAULT deterministic configuration rule.  UNMEASURED: no GEMM of this package has
 run on an A100.  Operands, precision, the admissible domain and the error behaviour are sm89/gemm_forward.py's.

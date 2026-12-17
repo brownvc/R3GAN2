@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // =============================================================================
 //  sm100_gemm_ffn_tma_warpspecialized_evt.cuh
 //  Forward 1x1-conv FFN GEMM (L1, L3) -- SM100 / Blackwell (B200).

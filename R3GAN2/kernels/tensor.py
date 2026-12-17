@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Backend-neutral tensor utilities: grouped-convolution packing, the module slot tables, the stream-publication
 record of cached tensors, and the INVALIDATION EPOCH every module- / tensor-keyed cache of the package checks.
 The grouped-conv surfaces have no fp32 fallback convolution (no fallback route exists).

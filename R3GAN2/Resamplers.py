@@ -1,3 +1,7 @@
+# Copyright (c) 2024 Nick Huang, Aaron Gokaslan, Volodymyr Kuleshov, James Tompkin (R3GAN)
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin (R3GAN2)
+# SPDX-License-Identifier: MIT
+
 """Canonical correlation filters and kernel-installed 2x resampler modules."""
 import math
 import numpy as np

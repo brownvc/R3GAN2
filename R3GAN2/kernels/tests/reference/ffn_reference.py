@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Package-owned reference mathematics of the feed-forward block.
 
 Everything the kernels compute is defined HERE in plain torch, from raw parameters and explicit metadata, so that the

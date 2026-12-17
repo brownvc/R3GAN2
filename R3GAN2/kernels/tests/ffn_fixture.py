@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Model-free fixture for the feed-forward block batteries.
 
 Everything a battery needs to exercise `R3GAN2.kernels.api` without the application's model modules:

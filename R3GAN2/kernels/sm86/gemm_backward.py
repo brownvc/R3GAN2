@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm86 (GA102, cc 8.6) FFN 1x1 backward GEMM -- dx with the residual / slope epilogue -- on the sm89
 implementation built for sm_86, with the sm86-MEASURED deterministic tile rule.  Operands,
 precision, the compile-time slope, the domain and the error behaviour are sm89/gemm_backward.py's.

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // gemm_ffn_binding.cpp — torch-facing TU of the sm8x FFN GEMM extension (one build per target: gemm_ffn_sm89 /
 // gemm_ffn_sm86 / gemm_ffn_sm80).  Zero kernel code (two-TU split).  Index ABI to gemm_ffn_kernel.cu: names /
 // epi / smem / can and run(i, A, B, D, aux, bias, noise, scale, alpha).  Every operand is checked with TORCH_CHECK

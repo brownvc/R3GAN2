@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm120 (RTX PRO 6000 Blackwell, cc 12.0) FFN 1x1 backward GEMM -- dx with the fused residual / slope epilogue --
 with a DETERMINISTIC tile rule.
 

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm89 (Ada, cc 8.9) FFN 1x1 backward GEMM -- dx with the fused residual / slope epilogue -- with a DETERMINISTIC
 tile rule; the shared implementation of the sm8x family (sm86 / sm80 bind ``FFNBackward`` and
 ``make_tile_for`` to their own target and band table).

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm80 (GA100, cc 8.0) grouped 3x3 convolution surface (gconv32_act / gconv32_dgrad_slope / gconv32_conv_slope)
 on the sm89 kernel built for sm_80 (gconv_sm80, GA100 resource macros), with a DOCUMENTED DEFAULT deterministic
 configuration rule.  UNMEASURED: no configuration has run on an A100.  The kernel, the admissibility

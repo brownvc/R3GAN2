@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Regression checks of the kernels' cache keys, slope rule and device guards.
 pytest-native (plain asserts) AND runnable as a script (`python tests/pytest_review.py [test_name ...]`; the
 structured record goes to $R3GAN2_GATE_RESULTS_DIR through tests/gate_results.script_main).  Model-free

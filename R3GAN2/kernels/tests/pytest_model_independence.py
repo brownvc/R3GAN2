@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """The kernel package works with the application's model modules AND its installer ABSENT,
 and the public API serves every descriptor the general rules admit (and nothing outside them).
 

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm80 (GA100, cc 8.0) FFN 1x1 backward GEMM -- dx with the residual / slope epilogue -- on the sm89
 implementation built for sm_80, with the DOCUMENTED DEFAULT tile rule of sm80/gemm_forward.py.
 UNMEASURED on an A100.  Operands, precision, the compile-time slope, the domain and the error behaviour are

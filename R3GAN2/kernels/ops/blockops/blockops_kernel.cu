@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // FFN block operand pack (no fixed shapes).  ONE launch derives
 // every kernel operand of a FeedForwardNetwork block from its three raw weights and the two gain vectors, in the
 // canonical row / column order:

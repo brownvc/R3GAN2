@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Deterministic, versioned source manifest of the kernels tree.
 
     python tests/source_manifest.py [--root R3GAN2/kernels] [--write OUT.json] [--check OUT.json] [--digest]

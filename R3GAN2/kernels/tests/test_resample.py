@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """Ratio-1 resampler kernel battery: ops/resample/api (`resample` / `explicit_vjp` at ratio 1 -- the interpolative
 2x up / down the application installer binds on InterpolativeUpsampler / InterpolativeDownsampler) vs an fp64
 reference of the v6.3 interpolative resampler in its CORRELATION form (up = conv_transpose2d with 4x the reversed 4x4 lowpass,

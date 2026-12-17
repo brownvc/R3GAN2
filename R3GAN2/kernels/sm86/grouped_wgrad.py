@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+# SPDX-License-Identifier: MIT
+
 """sm86 (GA102, cc 8.6) grouped 3x3 weight gradient on the sm89 kernel built for sm_86 (the wgrad table of
 gconv_sm86), with the sm86-MEASURED deterministic configuration rule.  The kernel, the admissible
 domain, the operand checks and the error behaviour are sm89/grouped_wgrad.py's.

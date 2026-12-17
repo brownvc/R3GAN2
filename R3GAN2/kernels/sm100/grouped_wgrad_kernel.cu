@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+// SPDX-License-Identifier: MIT
+
 // Dense grouped 3x3 dW, B200 / sm_100a / CUDA 12.9.
 // Exact gradients for independent groups of 32; no pruning, metadata or im2col.
 // One halo per tile. M128 encodes ci/dx; N96 encodes co/reversed dy.
