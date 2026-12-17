@@ -537,15 +537,99 @@ def install_generator_kernels(G):
     install._commit(plan)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# MONKEY PATCHES for --reference. R3GAN2-didactic/ is kept exactly as its authors wrote it, as a readable reference.
+# Evaluation needs three things it does not do, so this file changes its behaviour at run time, in this process only:
+#   1. the generator's noise is drawn on the CPU, so every GPU model generates the same images (cpu_noise);
+#   2. large batches are sampled in chunks, so FFHQ fits a 24 GB GPU (REFERENCE_SPLIT_BYTES, REFERENCE_CHUNK_BYTES);
+#   3. the VAE loads with this repository's training/encoders.py, at its pinned revision (use_root_encoders).
+# patch_reference_model replaces BiasedPointwiseConvolutionWithNoiseInjection.forward and FeedForwardNetwork.forward
+# with copies of the didactic methods that differ only in 1 and 2. If those methods change in R3GAN2-didactic/, update
+# the copies here. The CUDA-kernel path (the default) is not patched. evaluate_run.py --reference applies 2 and 3 but
+# not 1: the training-time evaluator draws its noise on the GPU, as it always has.
+# ---------------------------------------------------------------------------------------------------------------------
+
 def use_model_code(kernels):
     """Load models with the chosen code (model_code): put it first on the import path, before any checkpoint is
     unpickled, since a checkpoint's classes load from whichever R3GAN2 and training packages come first. With
-    --reference, also draw the generator's noise on the CPU: on the GPU its values would depend on the GPU model (the
-    reason is spelled out at BiasedPointwiseConvolutionWithNoiseInjection.NoiseDevice), and so would every metric."""
+    --reference, also adapt R3GAN2-didactic for evaluation from here (patch_reference_model), leaving its files as
+    their authors wrote them, and load the VAE with this repository's training/encoders.py (use_root_encoders)."""
     sys.path.insert(0, model_code(kernels))
     if not kernels:
-        layers = importlib.import_module('R3GAN2.MagnitudePreservingLayers')
-        layers.BiasedPointwiseConvolutionWithNoiseInjection.NoiseDevice = 'cpu'
+        patch_reference_model()
+        use_root_encoders()
+
+
+def use_root_encoders():
+    """Make `training.encoders` this repository's training/encoders.py, whichever training package is imported, so
+    that both code trees decode with the FLUX.2 VAE at its pinned revision (VAE_REVISIONS)."""
+    training = importlib.import_module('training')
+    spec = importlib.util.spec_from_file_location('training.encoders', Path(__file__).resolve().parent / 'training' / 'encoders.py')
+    module = importlib.util.module_from_spec(spec)
+    sys.modules['training.encoders'] = training.encoders = module
+    spec.loader.exec_module(module)
+
+
+# With --reference, a batch whose hidden activations would exceed REFERENCE_SPLIT_BYTES is sampled (without autograd)
+# in chunks of at most REFERENCE_CHUNK_BYTES. Only FFHQ 256x256 is split (12 GiB per hidden activation for a 128-image
+# batch; ImageNet's largest is 1.5 GiB), in chunks small enough for a 24 GB GPU.
+REFERENCE_SPLIT_BYTES = 2 ** 31
+REFERENCE_CHUNK_BYTES = 2 ** 29
+
+
+def cpu_noise(x):
+    """The generator's per-pixel noise for x, drawn on the CPU. On the GPU its values would depend on the GPU model:
+    PyTorch's CUDA generator gives each GPU thread its own random stream and launches as many threads as the GPU runs at
+    once (calc_execution_policy in ATen/native/cuda/DistributionTemplates.h), so a tensor with more elements than that
+    wraps around onto streams that differ between GPU models. For a block of 128 images the 256x256 noise (8.4M values)
+    differs between an L40 (218,112 threads) and an A100 (221,184), and even the 32x32 noise (131,072 values) differs on
+    an RTX A6000 (129,024). The CPU generator has no such dependence, and costs little next to the network itself."""
+    return torch.randn([x.shape[0], 1, x.shape[2], x.shape[3]], device='cpu').to(x.device)
+
+
+def device_noise(x):
+    """The generator's per-pixel noise for x, drawn on x's device, as the didactic code draws it."""
+    return torch.randn([x.shape[0], 1, x.shape[2], x.shape[3]], device=x.device)
+
+
+def patch_reference_model(noise_on_cpu=True):
+    """Adapt R3GAN2-didactic's model for evaluation without editing its files. The noise layer draws its noise with
+    cpu_noise (device_noise if not noise_on_cpu), or takes it as an argument, and FeedForwardNetwork samples a large
+    batch in chunks. A batch's noise is drawn in one call before it is split, so the images do not depend on the split.
+    The two methods below are the didactic code's own, with only those changes."""
+    NoiseLayer = importlib.import_module('R3GAN2.MagnitudePreservingLayers').BiasedPointwiseConvolutionWithNoiseInjection
+    FFN = importlib.import_module('R3GAN2.Networks').FeedForwardNetwork
+    draw_noise = cpu_noise if noise_on_cpu else device_noise
+
+    def noise_forward(self, x, Gain=1, Noise=None):
+        w = self.Weight()
+        w = w / math.sqrt(w[0].numel())
+        b = w[:, -1, :, :].view(-1)
+        s = w[:, -2, :, :].view(-1)
+        w = w[:, :-2, :, :] * Gain
+        n = draw_noise(x) if Noise is None else Noise
+        return F.conv2d(x, w, b) + n * s.view(1, -1, 1, 1)
+
+    def ffn_evaluate(self, x, InputGain, ResidualGain, Noise):
+        Gain = InputGain.view(1, -1, 1, 1)
+        y = self.LinearLayer1(x, Gain=Gain) if Noise is None else self.LinearLayer1(x, Gain=Gain, Noise=Noise)
+        y = self.LinearLayer2(self.NonLinearity(y))
+        y = self.LinearLayer3(self.NonLinearity(y), Gain=ResidualGain.view(-1, 1, 1, 1))
+        return x + y
+
+    def ffn_forward(self, x, InputGain, ResidualGain):
+        Noise = draw_noise(x) if isinstance(self.LinearLayer1, NoiseLayer) else None
+        HiddenBytes = self.LinearLayer2.Weight.Weight.shape[0] * x[0, 0].numel() * x.element_size()
+        if torch.is_grad_enabled() or x.shape[0] * HiddenBytes <= REFERENCE_SPLIT_BYTES:
+            return ffn_evaluate(self, x, InputGain, ResidualGain, Noise)
+        y = torch.empty_like(x)
+        ChunkSize = max(1, REFERENCE_CHUNK_BYTES // HiddenBytes)
+        for Start in range(0, x.shape[0], ChunkSize):
+            Chunk = slice(Start, Start + ChunkSize)
+            y[Chunk] = ffn_evaluate(self, x[Chunk], InputGain, ResidualGain, None if Noise is None else Noise[Chunk])
+        return y
+
+    NoiseLayer.forward, FFN.forward = noise_forward, ffn_forward
 
 
 def run_generator(G, z, c):

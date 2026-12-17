@@ -84,6 +84,17 @@ def _use_model_code(kernels):
     _USE_KERNELS = bool(kernels)
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, here if kernels else os.path.join(here, 'R3GAN2-didactic'))
+    # MONKEY PATCHES for --reference (see the MONKEY PATCHES block in evaluate_checkpoint.py): R3GAN2-didactic/ is kept
+    # exactly as its authors wrote it, so its model is adapted at run time, in this process only. Large batches are
+    # sampled in chunks (FFHQ on a 24 GB GPU) and the VAE loads with this repository's training/encoders.py (pinned
+    # revision). The noise stays on the GPU, as this training-time evaluator has always drawn it.
+    if not kernels:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('evaluate_checkpoint', os.path.join(here, 'evaluate_checkpoint.py'))
+        ev = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ev)
+        ev.patch_reference_model(noise_on_cpu=False)
+        ev.use_root_encoders()
 
 
 def _install_eval_kernels(*models):

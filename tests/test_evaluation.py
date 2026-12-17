@@ -45,15 +45,19 @@ def test_ffn_chunking():
     ffn = FeedForwardNetwork(BiasedPointwiseConvolutionWithNoiseInjection, 8, 24, 4, 3)
     x, InputGain, ResidualGain = torch.randn(5, 8, 6, 6), torch.rand([]) + 0.5, torch.rand(8)
     torch.manual_seed(1)
-    expected = release_ffn_forward(ffn, x, InputGain, ResidualGain)
-    with torch.no_grad():
+    expected = release_ffn_forward(ffn, x, InputGain, ResidualGain)  # the didactic code as its authors wrote it
+    evaluate_checkpoint.patch_reference_model()
+    try:
+        with torch.no_grad():
+            torch.manual_seed(1)
+            assert torch.equal(ffn(x, InputGain, ResidualGain), expected)  # one chunk: the same computation (CPU tensors)
+            evaluate_checkpoint.REFERENCE_SPLIT_BYTES = evaluate_checkpoint.REFERENCE_CHUNK_BYTES = 2 * 24 * 6 * 6 * 4
+            torch.manual_seed(1)  # split, two images per chunk
+            assert torch.allclose(ffn(x, InputGain, ResidualGain), expected, rtol=0, atol=1e-5)
         torch.manual_seed(1)
-        assert torch.equal(ffn(x, InputGain, ResidualGain), expected)  # one chunk: the release computation
-        ffn.InferenceSplitBytes = ffn.InferenceChunkBytes = 2 * 24 * 6 * 6 * 4  # split, two images per chunk
-        torch.manual_seed(1)
-        assert torch.allclose(ffn(x, InputGain, ResidualGain), expected, rtol=0, atol=1e-5)
-    torch.manual_seed(1)
-    assert torch.equal(ffn(x, InputGain, ResidualGain), expected)  # never split with autograd
+        assert torch.equal(ffn(x, InputGain, ResidualGain), expected)  # never split with autograd
+    finally:
+        evaluate_checkpoint.REFERENCE_SPLIT_BYTES, evaluate_checkpoint.REFERENCE_CHUNK_BYTES = 2 ** 31, 2 ** 29
 
 
 def test_stratified_labels():

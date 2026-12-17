@@ -9,13 +9,6 @@ from .Resamplers import InterpolativeUpsampler, InterpolativeDownsampler, Polyph
 from .MagnitudePreservingLayers import LeakyReLU, Convolution, Linear, BiasedPointwiseConvolution, BiasedPointwiseConvolutionWithNoiseInjection, GenerativeBasis, DiscriminativeBasis, BoundedParameter, ClassEmbedder
 
 class FeedForwardNetwork(nn.Module):
-    # Without autograd (sampling), a batch whose hidden activations would exceed InferenceSplitBytes is evaluated in
-    # chunks of at most InferenceChunkBytes. Only FFHQ 256x256 is split (12 GiB per hidden activation for a 128-image
-    # batch; ImageNet's largest is 1.5 GiB), in chunks small enough for a 24 GB GPU. With autograd the batch is never
-    # split, since every chunk's activations would be kept for the backward pass anyway.
-    InferenceSplitBytes = 2 ** 31
-    InferenceChunkBytes = 2 ** 29
-
     def __init__(self, FirstConvolutionType, InputChannels, HiddenChannels, ChannelsPerGroup, KernelSize):
         super(FeedForwardNetwork, self).__init__()
 
@@ -25,23 +18,7 @@ class FeedForwardNetwork(nn.Module):
         self.NonLinearity = LeakyReLU()
 
     def forward(self, x, InputGain, ResidualGain):
-        # The noise for the whole batch is drawn first, in one call, so the output does not depend on the split.
-        Noise = self.LinearLayer1.SampleNoise(x) if isinstance(self.LinearLayer1, BiasedPointwiseConvolutionWithNoiseInjection) else None
-        HiddenBytes = self.LinearLayer2.Weight.Weight.shape[0] * x[0, 0].numel() * x.element_size()
-        if torch.is_grad_enabled() or x.shape[0] * HiddenBytes <= self.InferenceSplitBytes:
-            return self.Evaluate(x, InputGain, ResidualGain, Noise)
-
-        y = torch.empty_like(x)
-        ChunkSize = max(1, self.InferenceChunkBytes // HiddenBytes)
-        for Start in range(0, x.shape[0], ChunkSize):
-            Chunk = slice(Start, Start + ChunkSize)
-            y[Chunk] = self.Evaluate(x[Chunk], InputGain, ResidualGain, None if Noise is None else Noise[Chunk])
-
-        return y
-
-    def Evaluate(self, x, InputGain, ResidualGain, Noise):
-        Gain = InputGain.view(1, -1, 1, 1)
-        y = self.LinearLayer1(x, Gain=Gain) if Noise is None else self.LinearLayer1(x, Gain=Gain, Noise=Noise)
+        y = self.LinearLayer1(x, Gain=InputGain.view(1, -1, 1, 1))
         y = self.LinearLayer2(self.NonLinearity(y))
         y = self.LinearLayer3(self.NonLinearity(y), Gain=ResidualGain.view(-1, 1, 1, 1))
 

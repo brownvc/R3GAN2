@@ -5,7 +5,7 @@
 # You should have received a copy of the license along with this
 # work. If not, see http://creativecommons.org/licenses/by-nc-sa/4.0/
 #
-# Modified by the R3GAN2 authors (2026): the FLUX.2 VAE encoder and its pinned revision. The modified file is licensed under
+# Modified by the R3GAN2 authors (2026): the FLUX.2 VAE encoder. The modified file is licensed under
 # CC BY-NC-SA 4.0, like the original.
 
 """Converting between pixel and latent representations of image data."""
@@ -213,27 +213,22 @@ class Flux2VAEEncoder(Encoder):
     
 #----------------------------------------------------------------------------
 
-# The Hugging Face revision of each VAE repository that the released models were trained and evaluated with, pinned
-# so that a later update of the repository cannot change the decoded images.
-VAE_REVISIONS = {'black-forest-labs/FLUX.2-dev': '26afe3a78bb242c0a8bb181dcc8937bb16e5c66c'}
-
 def load_flux2_vae(vae_name='black-forest-labs/FLUX.2-dev', device=torch.device('cpu')):
-    # FLUX.2-dev is gated: accept its licence on the model page, then log in with `hf auth login` or set HF_TOKEN;
-    # huggingface_hub finds either. With HF_HUB_OFFLINE=1 the VAE is read from the cache only. A revision pinned by
-    # its commit hash is read from the cache without contacting the Hub once it has been downloaded.
     import dnnlib
     cache_dir = dnnlib.make_cache_dir_path('diffusers')
     os.environ['HF_HUB_DISABLE_SYMLINKS_WARNING'] = '1'
     os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '1'
+    os.environ['HF_HOME'] = cache_dir
+    token = os.environ.get("HF_TOKEN") 
 
     import diffusers # pip install diffusers # pyright: ignore [reportMissingImports]
-    revision = VAE_REVISIONS.get(vae_name)
     try:
-        vae = diffusers.models.AutoencoderKLFlux2.from_pretrained(vae_name, subfolder="vae", cache_dir=cache_dir, revision=revision)
-    except OSError as error: # diffusers reports a missing login or an offline cache miss as a bad model name
-        raise OSError(f'Could not load the {vae_name} VAE (revision {revision}). It is gated: accept its licence at '
-                      f'https://huggingface.co/{vae_name}, then log in with `hf auth login` or set HF_TOKEN. Offline '
-                      f'(HF_HUB_OFFLINE=1, --local-files-only) it must already be cached in {cache_dir}.') from error
+        # First try with local_files_only to avoid consulting tfhub metadata if the model is already in cache.
+        vae = diffusers.models.AutoencoderKLFlux2.from_pretrained(vae_name, subfolder="vae", cache_dir=cache_dir, local_files_only=True)
+    except:
+        # Could not load the model from cache; try without local_files_only.
+        vae = diffusers.models.AutoencoderKLFlux2.from_pretrained(vae_name, subfolder="vae", cache_dir=cache_dir, token=token)
+
     return vae.eval().requires_grad_(False).to(device)
 
 #----------------------------------------------------------------------------

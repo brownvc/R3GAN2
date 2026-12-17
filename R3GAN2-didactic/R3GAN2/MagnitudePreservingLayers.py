@@ -93,31 +93,15 @@ class BiasedPointwiseConvolutionWithNoiseInjection(nn.Module):
 
         self.Weight = NormalizedWeight(InputChannels + 2, OutputChannels, 1, [1, 1], Centered)
 
-    def forward(self, x, Gain=1, Noise=None):
+    def forward(self, x, Gain=1):
         w = self.Weight()
         w = w / math.sqrt(w[0].numel())
         b = w[:, -1, :, :].view(-1)
         s = w[:, -2, :, :].view(-1)
         w = w[:, :-2, :, :] * Gain
-        n = self.SampleNoise(x) if Noise is None else Noise
+        n = torch.randn([x.shape[0], 1, x.shape[2], x.shape[3]], device=x.device)
 
         return nn.functional.conv2d(x, w, b) + n * s.view(1, -1, 1, 1)
-
-    # Device the noise is drawn on. None (training) draws it on the input's device; evaluate_checkpoint.py sets 'cpu'
-    # so that the generated images, and so every metric, are the same on every GPU model.
-    #
-    # Why: PyTorch's CUDA generator gives each GPU thread its own random stream and launches as many threads as the
-    # GPU runs at once (multiprocessor count x threads per multiprocessor; calc_execution_policy in
-    # ATen/native/cuda/DistributionTemplates.h). A tensor with more elements than that wraps around, and the elements
-    # past the wrap take their values from streams that differ between GPU models. For a block of 128 images, the
-    # 256x256 noise (8.4M values) differs between an L40 (218,112 threads) and an A100 (221,184), and even the 32x32
-    # noise (131,072 values) differs on an RTX A6000 (129,024). The CPU generator has no such dependence, and drawing
-    # the noise there costs little next to the network itself. Training keeps the faster on-device draw.
-    NoiseDevice = None
-
-    @classmethod
-    def SampleNoise(cls, x):
-        return torch.randn([x.shape[0], 1, x.shape[2], x.shape[3]], device=cls.NoiseDevice or x.device).to(x.device)
 
 class GenerativeBasis(nn.Module):
     def __init__(self, OutputChannels, ChannelsPerGroup):

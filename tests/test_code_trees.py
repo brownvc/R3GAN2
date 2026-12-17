@@ -18,7 +18,12 @@ def test_kernel_failure_points_to_reference():
 
 
 def test_both_code_trees_load_the_same_vae():
-    # The CUDA-kernel tree (root) and R3GAN2-didactic each have training/encoders.py; whichever tree runs, the same
-    # pinned FLUX.2 VAE must load, so the two files must not drift apart.
-    read = lambda path: path.read_bytes().replace(b'\r\n', b'\n')
-    assert read(ROOT / 'training' / 'encoders.py') == read(ROOT / 'R3GAN2-didactic' / 'training' / 'encoders.py')
+    # The CUDA-kernel tree (root) and R3GAN2-didactic each have training/encoders.py. With --reference the models load
+    # from R3GAN2-didactic, but the VAE must still load with the root's file, at its pinned revision.
+    for call in ('import evaluate_checkpoint as m; m.use_model_code(False)',
+                 'import evaluate_run as m; m._use_model_code(False)'):
+        run = subprocess.run([sys.executable, '-c', call + '; import training.encoders as e; print(e.__file__); '
+                              'print(e.VAE_REVISIONS)'], cwd=ROOT, capture_output=True, text=True)
+        assert run.returncode == 0, (call, run.stderr[-500:])
+        path, revisions = run.stdout.strip().splitlines()[-2:]
+        assert Path(path).resolve() == (ROOT / 'training' / 'encoders.py').resolve() and 'FLUX.2-dev' in revisions, call
