@@ -1,0 +1,42 @@
+R3GAN2 is distributed under three licences, depending on where each file's code comes from. A file's header names
+its licence; files without a header are the authors' own and are MIT.
+
+- MIT (below): the authors' code. This is the R3GAN2/ package (including R3GAN2/kernels/), training/loss.py,
+  training/networks.py, generate.py, reproduce.py, prepare_data.py, evaluate_checkpoint.py and evaluate_run.py
+  except the portions their headers mark, analysis/, tests/, and the same files in R3GAN2-didactic/. Code that
+  comes from R3GAN keeps R3GAN's notice (the 2024 line below).
+- NVIDIA Source Code License for StyleGAN3 (LICENSE-NVIDIA-StyleGAN3.txt), non-commercial use only: the files with
+  NVIDIA's 2021 notice (dnnlib/, torch_utils/, legacy.py, train.py, training/__init__.py, training/augment.py,
+  training/dataset.py, training/training_loop.py, and their R3GAN2-didactic/ copies), and the StyleGAN3 portions of
+  evaluate_checkpoint.py and evaluate_run.py. The R3GAN and R3GAN2 authors' modifications to these files are
+  distributed under the same licence.
+- Creative Commons BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): the files with NVIDIA's 2024
+  EDM2 notice (dataset_tool.py, training/encoders.py, training/phema.py, and their R3GAN2-didactic/ copies),
+  including the authors' modifications.
+
+Code copied from other MIT projects into evaluate_checkpoint.py and prepare_data.py is listed, with its notices, in
+THIRD_PARTY_NOTICES.md. The pre-trained weights are licensed separately, on their Hugging Face pages.
+
+
+MIT License
+
+Copyright (c) 2024 Nick Huang, Aaron Gokaslan, Volodymyr Kuleshov, James Tompkin
+Copyright (c) 2026 Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

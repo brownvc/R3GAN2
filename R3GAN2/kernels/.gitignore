@@ -1,0 +1,4 @@
+# Generated Python bytecode is never part of a source snapshot.
+__pycache__/
+*.pyc
+*.pyo

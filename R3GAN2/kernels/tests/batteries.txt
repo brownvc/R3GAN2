@@ -1,0 +1,53 @@
+# The ONE battery manifest of R3GAN2/kernels/tests: run_all.sh,
+# pytest_batteries.py and run_sm100_release_gate.sh all read it through battery_manifest.py.
+# Columns (| separated; blanks allowed):
+#   name | categories (; separated, release-gate order) | min_full | min_quick | min_full_other_cc | min_quick_other_cc
+#        | flags (, separated: sm100-only, torchrun, skip-ok-elsewhere, manual) | full args | quick args
+# min_* = the minimum number of EXECUTED checks the release gate requires (a zero-check run is refused per battery).
+# Every battery runs on the B200 (cc 10.0, the reference).  The FFN-API batteries (contract, cells, hostpath, review3,
+# multigpu) and the 'arch conformance' battery are architecture-agnostic and run on EVERY architecture of contract.ARCHS
+# (the device's capability selects the package; the conformance battery's other-cc minima are its smallest per-arch
+# plan: 634 / 160 on sm80 / sm86 / sm89 / sm100 / sm120, 778 / 180 on sm90 whose DGRAD_STATS adds the stats gates);
+# test_gemm_3x and test_gconv_sm100 certify sm100-specific configurations. The sanitizer probe also imports sm100
+# kernels directly. These three batteries are sm100-only (N/A elsewhere); test_arch_conformance covers the selected
+# architecture's numerical operations. Sanitizer coverage on other architectures remains unverified.
+# Counts: contract 142 (its --plan), cells 152 / 122 (--plan), review3 296 /
+# 104 (R3_QUICK), hostpath 16, multigpu 5 on rank 0.
+# Host batteries flagged skip-ok-elsewhere hold a few sm100-specific tests (the sm100 grouped_conv module's own cache /
+# binding internals) that SKIP with a declared reason on another architecture: their other-cc minima exclude them.
+pytest_harness           | harness self-test                                         |    8 |    8 |      |      |                  |                | 
+pytest_manifest          | harness self-test                                         |    3 |    3 |      |      |                  |                | 
+pytest_prebuild          | host tests                                                |    9 |    9 |      |      |                  |                | 
+pytest_arch_table        | host tests; arch table                                    |   17 |   17 |      |      |                  |                | 
+pytest_sm8x_rules        | host tests; arch table                                    |   10 |   10 |      |      |                  |                | 
+pytest_build_cache       | build/cache lifecycle                                     |   28 |   28 |      |      |                  |                |
+pytest_model_independence | host tests; model independence                            |  116 |  116 |      |      |                  |                | 
+pytest_cache_config      | host tests                                                |    7 |    7 |      |      |                  |                | 
+pytest_invalidation      | host tests                                                |    9 |    9 |      |      |                  |                | 
+pytest_review            | host tests                                                |   19 |   19 |   16 |   16 | skip-ok-elsewhere |                | 
+pytest_review2           | host tests                                                |   12 |   12 |   11 |   11 | skip-ok-elsewhere |                | 
+test_contract_api        | contract; no-fallback                                     |  142 |  142 |      |      |                  |                |
+test_normweight          | binding tests                                             |   40 |   40 |      |      |                  |                |
+test_normweight_boundary | binding tests                                             |  900 |  300 |      |      |                  |                | --quick
+test_blockops            | kernel numerical                                          |  720 |  718 |      |      |                  |                |
+test_dbds_sweep          | kernel numerical                                          |  250 |  250 |      |      |                  |                |
+test_gconv_sm100         | kernel numerical                                          |  820 |  794 |    0 |    0 | sm100-only       |                |
+test_resample            | kernel numerical                                          |   30 |   30 |      |      |                  |                |
+test_resample_api        | kernel numerical                                          |  939 |  939 |      |      |                  |                |
+test_resample_poly       | kernel numerical                                          |  300 |  300 |      |      |                  |                |
+test_head_gemm           | kernel numerical                                          |   60 |   60 |      |      |                  |                |
+test_fullfield_gemm      | kernel numerical                                          |  130 |  130 |      |      |                  |                |
+test_weightnorm_step     | kernel numerical                                          |   30 |   30 |      |      |                  |                |
+test_gemm_3x             | kernel numerical                                          |  201 |  147 |    0 |    0 | sm100-only       |                | --quick
+test_arch_conformance    | arch conformance                                          |  634 |  160 |  634 |  160 |                  |                | --quick
+test_ffn_cells           | production cells                                          |  152 |  122 |      |      |                  |                | --quick
+test_review3_matrix      | autograd/R1; multistream; full-step differential          |  296 |  104 |      |      |                  |                |
+test_ffn_hostpath        | cache mutation                                            |   16 |   16 |      |      |                  |                |
+test_multigpu_width      | multi-GPU topology                                        |    5 |    5 |      |      | torchrun         |                |
+test_sanitizer           | memory/sync safety                                        |    5 |    2 |    0 |    0 | sm100-only       |                | --tools memcheck
+test_forward_state       | contract; cache mutation; autograd/R1                     |   44 |   44 |      |      |                  |                |
+pytest_production_configs | host tests; arch table                                  |    6 |    6 |      |      |                  |                |
+test_vjp_recompute        | autograd/R1; cache mutation                              | 463 | 463 |     |     |                  |                |
+test_image_projection     | autograd/R1; image boundaries                          |  48 |  48 |     |     |                  |                |
+test_runtime_invocation | application integration; contract; no-fallback | 45 | 45 | | | | |
+test_install_contract | application integration; lifecycle; no-fallback | 2 | 2 | | | | |

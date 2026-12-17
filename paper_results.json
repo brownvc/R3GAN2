@@ -1,0 +1,55 @@
+{
+  "_about": "The paper's evaluation of the released models, run by reproduce.py. 'sha256' is the checkpoint file's; 'published' holds the values printed in the paper; 'macros' names the paper's own LaTeX macro for a value; 'labels' is the --labels rule the paper's runs used (ImageNet: 50 per class; CIFAR-10: 5,000 per class; FFHQ is unconditional, so its rule has no effect).",
+  "seeds": [100, 101, 102, 103, 104],
+  "statistic": "mean",
+  "num_gen": 50000,
+  "metrics": ["inception_fid", "inception_kid", "precision", "recall", "inception_density", "inception_coverage",
+              "vgg16_precision", "vgg16_recall", "dino_fid", "dino_kid", "dino_precision", "dino_recall",
+              "dino_density", "dino_coverage"],
+  "models": {
+    "S": {
+      "checkpoint": "https://huggingface.co/brownvc/R3GAN2-ImageNet-256x256-S/resolve/2ce1c6d483408ffc300864d5a4d8cd2a1b1c517d/r3gan2-imagenet256-s-3111325-G-ema0.085.pkl",
+      "sha256": "ecd7300b031cd4776e5cf312041bf6dfd8941d512394d2d516fa131597a5e6d7",
+      "labels": "balanced",
+      "protocol": "imagenet256",
+      "extra_metrics": ["adm_fid", "clip_fid", "clip_kid"],
+      "published": {"adm_fid": 2.118796},
+      "macros": {"adm_fid": "FidOursSFull"}
+    },
+    "M": {
+      "checkpoint": "https://huggingface.co/brownvc/R3GAN2-ImageNet-256x256-M/resolve/9972509894d1328a94814b952c9f678b035481ad/r3gan2-imagenet256-m-1808797-G-ema0.070.pkl",
+      "sha256": "724b29105bdf6693919e0a3faad4e76e259c116664f16b91cd397e2a7a90b950",
+      "labels": "balanced",
+      "protocol": "imagenet256",
+      "extra_metrics": ["adm_fid", "clip_fid", "clip_kid"],
+      "published": {"adm_fid": 1.599888},
+      "macros": {"adm_fid": "FidOursMFull"}
+    },
+    "L": {
+      "checkpoint": "https://huggingface.co/brownvc/R3GAN2-ImageNet-256x256-L/resolve/f15188d638384ec39a2e5bf260d45153840d09e1/r3gan2-imagenet256-l-1690832-G-ema0.095.pkl",
+      "sha256": "b76665b3e919cd6b6c0a9bf7783a82e9fffd8621148ca31865ddf4dc75cd33ba",
+      "labels": "balanced",
+      "protocol": "imagenet256",
+      "extra_metrics": ["adm_fid", "clip_fid", "clip_kid"],
+      "published": {"adm_fid": 1.516120},
+      "macros": {"adm_fid": "FidOursLFull"}
+    },
+    "FFHQ": {
+      "checkpoint": "https://huggingface.co/brownvc/R3GAN2-FFHQ-256x256/resolve/b098c228f580a729caf9ec0522ed0adb23f0b3a4/r3gan2-ffhq256-65945-G-ema0.030.pkl",
+      "sha256": "3a41b2725a9347de384c494c49819050f8033b67e9f3da950a5dc80949119d5e",
+      "labels": "uniform",
+      "protocol": "ffhq256",
+      "extra_metrics": ["clip_fid", "clip_kid"],
+      "published": {"inception_fid": 2.190123},
+      "macros": {"inception_fid": "FidOursFFHQFull"}
+    },
+    "CIFAR": {
+      "checkpoint": "https://huggingface.co/brownvc/R3GAN2-CIFAR10/resolve/300041d8808f41ac41a1b0bb3e3e72f91821eaa7/r3gan2-cifar10-165478-G-ema0.045.pkl",
+      "sha256": "2bfa9ee7b8e2e0dfc3ed1057c232606db12fe6a8a9aa4e998ed8ea72e5eb6c6d",
+      "labels": "stratified",
+      "protocol": "cifar10",
+      "published": {"inception_fid": 1.653107},
+      "macros": {"inception_fid": "FidOursCIFARFull"}
+    }
+  }
+}
