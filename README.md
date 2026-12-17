@@ -18,7 +18,9 @@
   <a href="https://huggingface.co/collections/brownvc/r3gan2"><img src="https://img.shields.io/badge/🤗-Weights-ffcc00"></a>
 </p>
 
-**Try it in your browser:** the [ImageNet GANdscape](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html) lets you explore the ImageNet model's classes on a map, and the [project page](https://visual.cs.brown.edu/r3gan2) generates samples live, both on your own GPU with WebGPU, no installation.
+https://github.com/user-attachments/assets/7c0a59ca-019f-40bf-a450-90ed22af8283
+
+**Try it in your browser:** the [ImageNet GANdscape](https://visual.cs.brown.edu/projects/r3gan2-webpage/map.html) lets you explore the ImageNet model's classes on a map, on your own GPU with WebGPU, with no installation.
 
 ## Implementations: Optimized (Root) vs [`R3GAN2-didactic/`](R3GAN2-didactic/)
 
